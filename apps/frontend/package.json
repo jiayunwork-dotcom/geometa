@@ -3,14 +3,14 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node scripts/clean-publish-maps.mjs",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.check.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.check.json --watch",
     "format": "prettier --write \"src/**/*.{svelte,ts,js}\"",
     "fix": "prettier --write \"src/**/*.{svelte,ts,js}\" && eslint . --fix",
     "lint": "prettier --check \"src/**/*.{svelte,ts,js}\" && eslint .",
-    "test:docs": "node --test src/lib/docs/remark-headings.test.js src/lib/server/requires-login.test.js",
+    "test:docs": "node --test src/lib/docs/remark-headings.test.js src/lib/server/requires-login.test.js src/lib/docs/svx-source-map.test.js scripts/clean-publish-maps.test.mjs",
     "sanity": "npm run fix && npm run check && npm run lint"
   },
   "devDependencies": {

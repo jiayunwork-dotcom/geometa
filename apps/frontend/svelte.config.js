@@ -1,8 +1,6 @@
 import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { mdsvex } from 'mdsvex';
-import { fileURLToPath } from 'node:url';
-import { remarkHeadings } from './src/lib/docs/remark-headings.js';
+import { createDocsMdsvexPreprocessor } from './src/lib/docs/svx-preprocess.js';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -10,17 +8,7 @@ const config = {
 
   // Consult https://kit.svelte.dev/docs/integrations#preprocessors
   // for more information about preprocessors
-  preprocess: [
-    vitePreprocess(),
-    mdsvex({
-      extensions: ['.svx'],
-      layout: fileURLToPath(
-        new URL('./src/lib/components/docs/MarkdownLayout.svelte', import.meta.url)
-      ),
-      layoutPropForwarding: 'runes',
-      remarkPlugins: [remarkHeadings]
-    })
-  ],
+  preprocess: [vitePreprocess(), createDocsMdsvexPreprocessor()],
 
   kit: {
     // adapter-auto only supports some environments, see https://kit.svelte.dev/docs/adapter-auto for a list.

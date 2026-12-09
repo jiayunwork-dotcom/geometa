@@ -42,7 +42,7 @@ LineString, MultiLineString, and GeometryCollection are not supported.
 
 </Aside>
 
-## Add a map area
+## Add 🗺️ `MetaShape381` here
 
 <div class="docs-steps">
 

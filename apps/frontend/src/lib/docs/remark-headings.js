@@ -9,7 +9,7 @@ const textContent = (node) =>
     : (node.children ?? []).map((child) => textContent(child)).join('');
 
 /** @param {string} value */
-const slug = (value) =>
+export const slug = (value) =>
   value
     .normalize('NFKD')
     .toLowerCase()
